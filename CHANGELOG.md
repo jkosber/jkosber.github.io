@@ -1,5 +1,13 @@
 # Portfolio change record
 
+## December 8, 2026 — agent instructions: rules into tests, repeated text removed
+
+- Five new test files turn rules that `CLAUDE.md` stated in prose into checks, each with a case that feeds it a violation: `tests/test_tools_limit.py` (a page's `tools` frontmatter names at most four tools; the template shows an explicit list whole), `tests/test_stylesheet_gradients.py` (every gradient in `portfolio.css` uses `--edge-shade`), `tests/test_external_resources.py` (pages, templates, the stylesheet, the script and `mkdocs.yml` load no fonts, scripts, styles or images from another site), `tests/test_evidence_images.py` (each capture under `docs/assets/evidence/` sits in a project folder, ends in a real date and carries no text, time, Exif or XMP metadata) and `tests/test_redirects.py` (every redirect file under `docs/` has a `REDIRECTS` entry in `check-site.js`, and every entry has a file).
+- `CLAUDE.md` loses the rules those tests and the existing checks enforce (the report-vocabulary limit, the "artifacts" word, the tools cap, tools only with a screenshot, the frontmatter build failures, the only gradient, no external resources, dated filenames, no metadata, the motion limits) and text that repeats the hooks, tests, templates or the skills (the module count's noun, the `tests/` row, the `built_with` fallback, the count of featured pages, the failing-tests-first note, what `verify.sh` runs). It goes from 10,915 to 9,581 characters.
+- The `verifying-portfolio-changes` skill drops three rows of extra checks that `verify.sh` already runs (`node --check`, the `run-check.js` tests, `tests/test_stylesheet.py`) and the moved-pages row, which `CLAUDE.md` states.
+
+Validation: no site file changed. `verify.sh` passed before each commit and at the end: 74 tests (59 before), a strict build of 23 pages, the script checks. Each new test passed on the tree as it is. Two rules were left as prose because a check fails on the tree: screenshots as WebP (three evidence captures are PNG) and the private-address grep in the verifying skill (its `10.x` pattern matches radio firmware version numbers on the OpenWrt bridge page). The rendered checks were not run: nothing a page renders changed.
+
 ## November 24, 2026 — rendered checks run in Chrome by default
 
 - `verify.sh --rendered` launches `/usr/bin/google-chrome-stable` when `PLAYWRIGHT_CHROMIUM_PATH` is unset, and `/usr/bin/chromium` where Chrome is not installed. Before, it used `/usr/bin/chromium` only. The reason is the browser's age: on the machine that runs these checks the distribution's Chromium package trails upstream by about a month (155 against 158 on November 24), and Chrome is current. A path in `PLAYWRIGHT_CHROMIUM_PATH` still wins.
