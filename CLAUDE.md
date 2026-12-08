@@ -20,7 +20,7 @@ Python commands run the venv's interpreter; the system interpreter has no `pip` 
 
 | Path | Note |
 |---|---|
-| `hooks/` | Authors write plain Markdown: `class_sections.py` builds the Strongest work panels and closed lab modules (a module's count takes its noun from the table's first column header: "Assessment" counts assessments, anything else counts labs), `reading_accessibility.py` the scroll regions around tables and code. `frontmatter_checks.py` fails the build on a bad `class_page` or `class_name`, an `art` or `screenshot` without `src`, or a role without `image` |
+| `hooks/` | Authors write plain Markdown: `class_sections.py` builds the Strongest work panels and closed lab modules (a module's count takes its noun from the table's first column header: "Assessment" counts assessments, anything else counts labs), `reading_accessibility.py` the scroll regions around tables and code. |
 | `docs/experience/index.md` | Both roles, in `roles` frontmatter; the homepage reads the same data |
 | `tests/` | `test_copy_voice.py` (report vocabulary, "artifact"), `test_stylesheet.py` (pinned tokens; no raw hex outside `:root`, print and forced colors; `!important` only with an `anti-slop-allow:` reason) |
 
@@ -30,7 +30,7 @@ Python commands run the venv's interpreter; the system interpreter has no `pip` 
 |---|---|
 | `summary` | `role`, `built_with`, `result`, optional `source: {label, url}`: `result` in the page head, `role` and `built_with` in the Role panel, `source` in the strip |
 | `screenshot` | `src`, `width`, `height`, `alt`, `caption` (with its date): the lead capture on a case study and beside the project on the homepage |
-| `tools` | Up to four short names for the homepage feature panel's tool list, only on a project with a `screenshot`; without it the first four `built_with` entries show |
+| `tools` | Short names for the homepage feature panel's tool list; without it the first four `built_with` entries show |
 | `art` | `src`, `width`, `height`: an isometric illustration for class page headers and the job-scan minor row |
 | `detail: true`, `class_page`, `class_name` | Coursework case study: listed under its class on the Coursework index, not on Projects; the class sets the breadcrumb |
 | `featured: true` | Coursework case study shown on the homepage's Coursework case studies row; three pages carry it; `STUDIES` in `check-site.js` lists them |
@@ -50,11 +50,9 @@ The site is public and recruiters read it. These hold for every edit:
   - Jadon's name appears only as a fact (the homepage title, metadata and JSON-LD, the header and footer, his name in output), never as a sentence subject.
 - Case studies and class pages keep their summary in frontmatter; don't repeat it in the body.
 - A class page says what the course provided and what Jadon did, puts strongest work first, then lists every lab with work of his in tables (one closed module per `###` heading), then skills, limits and sources linking files on `main`. Leave blank or empty files out and say so in Limits.
-- Report vocabulary (evidence, recorded, supplied, historical, established): three or fewer per page.
 - AI coding agents are credited only in SSH Workbench's "How I worked"; a product that runs an agent, like the job-scan tool, can say so.
 - Never publish personal location, phone numbers, private host names, IP addresses, paths, credentials or resumes. Use documentation ranges (`192.0.2.0/24`) and `example.com` in examples. `mkdocs.yml` excludes five raw assets as a guard; keep them out.
 - Exception: anything the public [JHomelab](https://github.com/jkosber/JHomelab) repository publishes may appear as it appears there, including its host name, local addresses with the last octet shown as `X` and its screenshots. Full addresses stay out.
-- Don't use the word "artifacts" in visible copy.
 - Dates are local time, not UTC, in copy, filenames and the changelog.
 - Renaming a heading keeps its anchor: `## New heading {#old-id}`. Retiring or renaming a page adds a redirect file (`docs/<old path>/index.html`, a meta refresh to the new page and section) and a `REDIRECTS` entry in `check-site.js`.
 
@@ -75,19 +73,19 @@ The site is public and recruiters read it. These hold for every edit:
 | Sources | Read the project's repo (README, changelog, CI results) and Jadon's project note. For coursework, separate what Jadon did from what the course provided |
 | Page | `docs/technical-labs/<slug>.md`, modeled on `ssh-workbench.md`: `summary` frontmatter, intro, sections, `## Limits`, `## Sources`, footer links. A coursework case study also sets `detail: true`, `class_page` and `class_name`, and its class page links to it |
 | Nav | Personal projects go in the `mkdocs.yml` Projects list, whose order sets row order. A project with a `screenshot` becomes a homepage feature panel (add `tools`); one without becomes the minor row (add `art`). Coursework case studies go under Coursework after the class pages. Nav entries are part of this task; other `mkdocs.yml` changes stay under the global protected-config rule |
-| Screenshots | Real captures with fictional or cropped data, WebP, no metadata. Set `width`/`height` to the display size (half the pixels for a 2x capture), or it overflows the column on desktop |
+| Screenshots | Real captures with fictional or cropped data, WebP. Set `width`/`height` to the display size (half the pixels for a 2x capture), or it overflows the column on desktop |
 | Links | The About skills table, related case-study footers, and the class page for coursework |
 | Check | `verifying-portfolio-changes` skill, then a `CHANGELOG.md` entry |
 
 ## Design rules
 
-Dark navy in four layers, blue structure, amber emphasis; flat fills, and the table scroll edge shade (`--edge-shade`) is the only gradient.
+Dark navy in four layers, blue structure, amber emphasis; flat fills.
 
 - Amber appears only on amber buttons, Result labels and bars, the footer email, the current nav item's underline and the contents rail's current-item bar.
-- No external fonts, scripts or runtime dependencies; tool logos are Simple Icons 16.35.0 (CC0). Every page works without JavaScript.
+- Tool logos are Simple Icons 16.35.0 (CC0). Every page works without JavaScript.
 - Real captures lead: the homepage and case studies open on screenshots. Isometric illustrations may appear on class tiles, the job-scan row, class page headers and the homepage role cards. They stay conceptual, use `alt=""`, and never replace a real capture on a project or case study.
-- Real screenshots go in `docs/assets/evidence/<project>/` with a date in the filename, sanitized, with descriptive alt text and a dated caption.
-- Motion: nothing over 0.5 s, nothing loops, only `transform`, `translate`, `opacity` and color animate, and `prefers-reduced-motion` turns it all off. The hover lift (`.lift`) goes on whole-row and whole-card links, never on containers that aren't links. Hidden starting states sit inside `@supports (animation-timeline: view())` or `@starting-style`, and print shows every element.
+- Real screenshots go in `docs/assets/evidence/<project>/`, sanitized, with descriptive alt text and a dated caption.
+- Motion: the hover lift (`.lift`) goes on whole-row and whole-card links, never on containers that aren't links. Hidden starting states sit inside `@supports (animation-timeline: view())` or `@starting-style`, and print shows every element.
 
 ## Verification and publishing
 
