@@ -26,18 +26,26 @@ SOURCE_ATTRIBUTES = {
 LOADING_RELS = {"stylesheet", "preload", "modulepreload", "prefetch", "preconnect", "dns-prefetch", "icon", "apple-touch-icon", "manifest"}
 MARKDOWN_IMAGE = re.compile(r"!\[[^\]]*\]\(\s*<?((?:https?:)?//[^)\s>]*)")
 CSS_URL = re.compile(r"""(?:url\(|@import\s+)\s*["']?((?:https?:)?//[^"')\s;]*)""", re.IGNORECASE)
+STYLE_ELEMENT = re.compile(r"<style\b[^>]*>(.*?)</style>", re.IGNORECASE | re.DOTALL)
 SCRIPT_URL = re.compile(r"""["'\x60]((?:https?:)?//[^"'\x60\s]*)""")
 
 
 def markup_requests(text):
-    """Absolute URLs that markup would load: tag sources, loading links and Markdown images."""
+    """Absolute URLs that markup would load: tag sources (each srcset entry), loading links, style
+    attributes and elements, and Markdown images."""
     found = []
     for name, attributes in TAG.findall(text):
         values = {key.lower(): value.strip("\"'") for key, value in ATTRIBUTE.findall(attributes)}
         keys = SOURCE_ATTRIBUTES.get(name.lower(), ())
         if name.lower() == "link" and LOADING_RELS & set(values.get("rel", "").lower().split()):
             keys = ("href",)
-        found += [values[key] for key in keys if key in values and ABSOLUTE.match(values[key])]
+        for key in keys:
+            if key in values:
+                urls = [entry.split()[0] for entry in values[key].split(",") if entry.strip()] if key == "srcset" else [values[key]]
+                found += [url for url in urls if ABSOLUTE.match(url)]
+        found += css_requests(values.get("style", ""))
+    for body in STYLE_ELEMENT.findall(text):
+        found += css_requests(body)
     return found + MARKDOWN_IMAGE.findall(text)
 
 
@@ -91,6 +99,17 @@ class ExternalResourceTests(unittest.TestCase):
         self.assertEqual(css_requests(css), ["https://fonts.example.com/a.css", "https://example.com/b.png"])
         self.assertEqual(script_requests("// https://example.com in a comment\nfetch('https://api.example.com/v1');"), ["https://api.example.com/v1"])
         self.assertEqual(config_requests({"extra_css": ["https://cdn.example.com/a.css", "css/local.css"]}), ["https://cdn.example.com/a.css"])
+
+    def test_remote_resources_in_styles_and_srcset_are_reported(self):
+        page = (
+            '<div style="background:url(https://example.com/a.png)">Panel</div><div style="--title-chars: 12">Title</div>\n'
+            '<style>@import url("https://fonts.example.com/b.css"); .y { background: url(../assets/y.png); }</style>\n'
+            '<img alt="" src="assets/c.webp" srcset="assets/c.webp 1x, https://example.com/c-2x.webp 2x">\n'
+        )
+        self.assertEqual(
+            markup_requests(page),
+            ["https://example.com/a.png", "https://example.com/c-2x.webp", "https://fonts.example.com/b.css"],
+        )
 
 
 if __name__ == "__main__":
