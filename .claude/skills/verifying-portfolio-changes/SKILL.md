@@ -60,12 +60,9 @@ The automated part in one command: `.claude/skills/verify/verify.sh --rendered` 
 
 | Changed | Also check |
 |---|---|
-| `portfolio.js` | `node --check docs/javascripts/portfolio.js`; with reduced motion (`page.emulateMedia({ reducedMotion: 'reduce' })`) the menu and the contents list still open and close |
-| `run-check.js` | `node --test .claude/skills/verifying-portfolio-changes/run-check.test.js` passes |
+| `portfolio.js` | With reduced motion (`page.emulateMedia({ reducedMotion: 'reduce' })`) the menu and the contents list still open and close |
 | CSS or templates | Look at a case study and a class page at 390 px with `document.documentElement.style.fontSize = '200%'`; the checks cover overflow and split words, not how the page reads |
 | Hooks or `requirements.txt` | Sync the venv (`uv pip sync --python .venv requirements.txt`), then compare the list of files in `site/` before and after the change |
-| Moved or renamed pages | Add a redirect file (`docs/<old path>/index.html` with a meta refresh) and a `REDIRECTS` entry in `check-site.js`; keep renamed headings' anchors with `{#old-id}` |
-| Tokens or raw colors | `tests/test_stylesheet.py` passes (listed tokens pinned, no raw hex outside `:root`, print and forced colors, `!important` only with an `anti-slop-allow:` reason) |
 | Tool names in `built_with` or `tools` | `tests/test_tool_icons.py` passes; a name with no logo shows as text, which is fine |
 | Shared CSS or JS before publishing | The `?v=` value in `site/index.html` differs from `git show main:docs/stylesheets/portfolio.css \| sha256sum \| cut -c1-12` (same for the JS), so returning visitors get the new files |
 | Performance or accessibility claims | `npx -y lighthouse@12 http://127.0.0.1:8765/ --only-categories=performance,accessibility,best-practices,seo --output=json --output-path=<temp>/lh.json --quiet --chrome-flags="--headless=new"` (uses the installed Chrome or Chromium; set `CHROME_PATH` when neither is on `PATH`); report scores as local lab results |

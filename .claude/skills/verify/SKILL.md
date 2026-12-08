@@ -16,7 +16,7 @@ It writes nothing in the repo: the build goes to a temp folder, so `site/` is un
 
 | Line | What it checks |
 | --- | --- |
-| `tests` | `unittest discover -s tests`: the hooks, the stylesheet's tokens, class page order, copy vocabulary and the pronoun scopes |
+| `tests` | `unittest discover -s tests`: the hooks, the stylesheet's tokens, class page order, copy vocabulary, the pronoun scopes and the rest under `tests/` |
 | `strict-build` | `mkdocs build --strict`: every link and anchor resolves and the frontmatter checks pass |
 | `scripts` | `node --check` on `docs/javascripts/portfolio.js`, and the `run-check.js` tests |
 | `claude-md` | `CLAUDE.md` is under the 30,000-character cap |
