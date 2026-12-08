@@ -5,7 +5,7 @@ from pathlib import Path
 import yaml
 
 DOCS = Path(__file__).resolve().parent.parent / "docs"
-FRONTMATTER = re.compile(r"\A---\n(.*?)\n---\n", re.DOTALL)
+FRONTMATTER = re.compile(r"\A---\r?\n(.*?)\r?\n---\r?\n", re.DOTALL)
 # The homepage feature panel lists up to four tools. The template caps only the built_with
 # fallback, so an explicit tools list longer than this would show whole.
 MAX_TOOLS = 4
@@ -33,6 +33,10 @@ class ToolsLimitTests(unittest.TestCase):
         page = "---\ntitle: A project\ntools: [One, Two, Three, Four, Five]\n---\n\nBody.\n"
         self.assertEqual(over_limit([("technical-labs/x.md", page)]), [("technical-labs/x.md", 5)])
         self.assertEqual(over_limit([("technical-labs/x.md", page.replace(", Five", ""))]), [])
+
+    def test_a_fifth_tool_is_reported_with_crlf_line_endings(self):
+        page = "---\r\ntitle: A project\r\ntools: [One, Two, Three, Four, Five]\r\n---\r\n\r\nBody.\r\n"
+        self.assertEqual(over_limit([("technical-labs/x.md", page)]), [("technical-labs/x.md", 5)])
 
 
 if __name__ == "__main__":
