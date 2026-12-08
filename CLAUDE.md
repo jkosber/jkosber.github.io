@@ -9,7 +9,7 @@ Jadon Kosberg's public portfolio at [jnkos.com](https://jnkos.com/), written for
 | Task | Command |
 |---|---|
 | Environment | `uv venv --python 3.14` once, then `uv pip sync --python .venv requirements.txt` after cloning and whenever `requirements.txt` changes |
-| Checks before a commit | `.claude/skills/verify/verify.sh` (the tests and the strict build below, script syntax, the `run-check.js` tests and this file's size cap, about 4 s); `--rendered` adds the browser suite, about 77 s |
+| Checks before a commit | `.claude/skills/verify/verify.sh` (about 4 s); `--rendered` adds the browser suite, about 77 s |
 | Tests | `.venv/bin/python -m unittest discover -s tests` |
 | Strict build (links and anchors must resolve) | `.venv/bin/python -m mkdocs build --strict` |
 | Preview | `.venv/bin/python -m mkdocs serve --dev-addr 127.0.0.1:8765 --strict` |
@@ -20,9 +20,8 @@ Python commands run the venv's interpreter; the system interpreter has no `pip` 
 
 | Path | Note |
 |---|---|
-| `hooks/` | Authors write plain Markdown: `class_sections.py` builds the Strongest work panels and closed lab modules (a module's count takes its noun from the table's first column header: "Assessment" counts assessments, anything else counts labs), `reading_accessibility.py` the scroll regions around tables and code. |
+| `hooks/` | Authors write plain Markdown: `class_sections.py` builds the Strongest work panels and closed lab modules, `reading_accessibility.py` the scroll regions around tables and code. |
 | `docs/experience/index.md` | Both roles, in `roles` frontmatter; the homepage reads the same data |
-| `tests/` | `test_copy_voice.py` (report vocabulary, "artifact"), `test_stylesheet.py` (pinned tokens; no raw hex outside `:root`, print and forced colors; `!important` only with an `anti-slop-allow:` reason) |
 
 ## Frontmatter
 
@@ -30,10 +29,10 @@ Python commands run the venv's interpreter; the system interpreter has no `pip` 
 |---|---|
 | `summary` | `role`, `built_with`, `result`, optional `source: {label, url}`: `result` in the page head, `role` and `built_with` in the Role panel, `source` in the strip |
 | `screenshot` | `src`, `width`, `height`, `alt`, `caption` (with its date): the lead capture on a case study and beside the project on the homepage |
-| `tools` | Short names for the homepage feature panel's tool list; without it the first four `built_with` entries show |
+| `tools` | Short names for the homepage feature panel's tool list |
 | `art` | `src`, `width`, `height`: an isometric illustration for class page headers and the job-scan minor row |
 | `detail: true`, `class_page`, `class_name` | Coursework case study: listed under its class on the Coursework index, not on Projects; the class sets the breadcrumb |
-| `featured: true` | Coursework case study shown on the homepage's Coursework case studies row; three pages carry it; `STUDIES` in `check-site.js` lists them |
+| `featured: true` | Coursework case study shown on the homepage's Coursework case studies row; `STUDIES` in `check-site.js` lists them |
 | `voice: personal` | A first-person page, such as a future post: first person on the whole page, frontmatter included (third person stays forbidden). For one passage on a page without `summary`, use the `<!-- voice: personal -->` ... `<!-- /voice -->` markers |
 
 Nothing reads `kind` or `roles[].icon`.
@@ -89,8 +88,8 @@ Dark navy in four layers, blue structure, amber emphasis; flat fills.
 
 ## Verification and publishing
 
-- Before each commit that changes the site: the `verify` skill. Pages under `docs/` are the published site, not documentation, so the commit instructions' exception for docs does not cover them: a copy-only commit gets `verify` too. On a failing-tests-first checkpoint its `FAIL` is expected: confirm that only the new tests fail, then commit.
-- Before asking to publish: the `verifying-portfolio-changes` skill, whose automated part is `verify.sh --rendered`.
+- Before each commit that changes the site: the `verify` skill. Pages under `docs/` are the published site, not documentation, so the commit instructions' exception for docs does not cover them: a copy-only commit gets `verify` too.
+- Before asking to publish: the `verifying-portfolio-changes` skill.
 - Work on a branch. A push to `main` deploys through `.github/workflows/deploy.yml`, so push, merge or deploy only with Jadon's approval of that specific change.
 - After an approved merge, wait for the deploy run to finish and fetch the changed routes on jnkos.com before calling the change published.
 - Each branch merged to `main` adds a dated `CHANGELOG.md` entry with what was checked.
