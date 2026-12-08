@@ -84,7 +84,7 @@ Dark navy in four layers, blue structure, amber emphasis; flat fills.
 - Tool logos are Simple Icons 16.35.0 (CC0). Every page works without JavaScript.
 - Real captures lead: the homepage and case studies open on screenshots. Isometric illustrations may appear on class tiles, the job-scan row, class page headers and the homepage role cards. They stay conceptual, use `alt=""`, and never replace a real capture on a project or case study.
 - Real screenshots go in `docs/assets/evidence/<project>/`, sanitized, with descriptive alt text and a dated caption.
-- Motion: the hover lift (`.lift`) goes on whole-row and whole-card links, never on containers that aren't links. Hidden starting states sit inside `@supports (animation-timeline: view())` or `@starting-style`, and print shows every element.
+- Motion: nothing over 0.5 s, nothing loops, and `prefers-reduced-motion` turns it all off. The hover lift (`.lift`) goes on whole-row and whole-card links, never on containers that aren't links. Hidden starting states sit inside `@supports (animation-timeline: view())` or `@starting-style`, and print shows every element.
 
 ## Verification and publishing
 
