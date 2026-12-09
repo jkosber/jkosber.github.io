@@ -47,7 +47,7 @@ class FrontmatterImageSourceTests(unittest.TestCase):
         self.assert_build_fails(
             "experience/: roles[0] must have an image",
             "experience/index.md",
-            "    image: assets/roles/retail-conversions.svg\n",
+            "    image: assets/roles/site-help-desk.svg\n",
             "",
         )
 
