@@ -2,14 +2,14 @@
 title: SSH Workbench
 description: A keyboard-driven terminal app for machines reached over SSH. Pick a machine, connect through OpenSSH, see whether it is reachable and set up key login.
 kind: Personal software project
-status: Version 0.3.4
+status: Version 0.4.3
 tools: [Python 3.14, Textual, OpenSSH, GitHub Actions]
 summary:
   role: "Defined what Workbench does, planned each release as small tested tasks and tested it on personal machines."
   built_with: ["Python 3.14", "Textual", "OpenSSH", "uv", "pytest", "Ruff", "GitHub Actions"]
-  result: "Shipped version 0.3.4, which hands connections to the system OpenSSH client, never logs in for status checks, never handles a credential, and passes 1,141 automated tests on Windows and Ubuntu."
+  result: "Shipped version 0.4.3, which hands connections to the system OpenSSH client, never logs in for status checks, never handles a credential, and is covered by 2,119 automated tests run on Windows and Ubuntu."
   source: {label: "GitHub repository", url: "https://github.com/jkosber/ssh-workbench"}
-updated: "October 31, 2026"
+updated: "December 9, 2026"
 screenshot:
   src: assets/evidence/ssh-workbench/workbench-main-2026-10-22.webp
   width: 900
@@ -38,8 +38,9 @@ I wanted one place to see each machine, how to reach it and its web dashboards, 
 | A, E | Adds or edits a machine in a form that checks each field before saving. |
 | X | Deletes the selected machine after asking. |
 | K | Sets up key login: pick or create a key, install it on the machine, then test a key-only login. |
+| ? | Lists every key in a panel beside the list and the details. |
 
-Since 0.3.0 the header counts machines by status, and every status keeps its symbol and word, so nothing depends on color. The layout follows the terminal's size: under 60 columns the list sits above the details and the footer wraps onto two rows, and from 110 columns each row shows where the machine connects.
+The header counts machines by status, most urgent first, and every status keeps its symbol and word, so nothing depends on color. Version 0.4.0 redrew the screen: each pane sits under a label row instead of inside a border, one line shows the last result, and forms and pickers size themselves to their content. The layout follows the terminal's size from 40 columns up: under 60 columns the list sits above the details, from 100 each row shows where the machine connects, and from 130 the list has a column for the user.
 
 A machine is either an alias from the SSH config or a direct entry with addresses, user, port and key. A direct machine can also be exported as an SSH alias, so `ssh <id>` works in any terminal and in scripts.
 
@@ -52,12 +53,12 @@ OpenSSH does the connecting
 : **Why.** No value from the machine file can turn into an SSH option or a shell command. Passwords, keys, the SSH agent and host-key prompts stay with OpenSSH.
 
 Status checks never log in
-: **Decision.** A check opens a TCP connection to the SSH port and closes it without sending anything. For status, aliases are resolved with <code>ssh&nbsp;-G</code> only at startup and on R.
+: **Decision.** A check opens a TCP connection to the SSH port and closes it without sending anything. For status, aliases are resolved with <code>ssh&nbsp;-G</code> only at startup and on R, and since 0.4.3 a config command that hangs is ended when <code>ssh&nbsp;-G</code> gives up after 10 seconds.
 : **Why.** A check every 30 seconds should not add login attempts to a server's auth log. <code>ssh&nbsp;-G</code> can run commands from the SSH config, so it never runs on a timer.
 
 Saves never leave a half-written file
-: **Decision.** Each save keeps a `.bak` copy and replaces the file in one step. If another program changed the file since it was loaded, Workbench reloads instead of overwriting.
-: **Why.** The machine file may be edited by hand or kept in a synced folder.
+: **Decision.** Each save replaces the file in one step and keeps the version before it as a `.bak` copy. If another program changed the file since it was loaded, Workbench reloads instead of overwriting. Since 0.4.3 a machine file that is a symbolic link stays one: the save writes the file the link points to.
+: **Why.** The machine file may be edited by hand, kept in a synced folder or linked from one.
 
 Key setup never sees a secret
 : **Decision.** K reads only `.pub` files and runs two fixed commands on the machine, in the terminal it hands to SSH.
@@ -73,6 +74,7 @@ I developed SSH Workbench with AI coding agents in a test-first workflow, settin
 - Tests first: each fix starts as a failing test.
 - Every pull request, and every push to `main` or a version tag, runs Ruff, the full test suite, a package build and an installed-package check, on Windows and Ubuntu.
 - Real-machine checks use my own machines, and test keys are removed afterwards.
+- Before a release, the built package is installed on its own and taken through a fixed list of keys in a real terminal. A coding agent drives that run with simulated key presses, and since 0.4.1 its screenshots are compared with the previous release's.
 
 I tested the terminal handoff in Windows Terminal and, on October 30, had it checked in Ghostty on Linux. I run the released version as an installed tool.
 
@@ -110,22 +112,37 @@ On October 30 the terminal checks ran on a Linux desktop for the first time: Gho
 
 Version 0.3.4, released October 31, fixed two problems. Letter keys now work with Caps Lock on or typed as capitals, each doing what its lowercase key does, and a newly selected machine shows its details from the top in its first frame, where before they could appear scrolled down as the previous machine's were. The release build passed the four-size check in Ghostty on Arch Linux, and in Windows Terminal, with Caps Lock on, C handed the terminal to the fixture's stand-in SSH and Q quit. Since this release the manual terminal checks cover Ghostty on Linux as well as Windows Terminal, and the terminal check script runs on Linux.
 
+Version 0.4.0, released November 23, redrew the whole app and fixed fifteen problems, most of them crashes and unsafe paths in machine files, SSH config reading, exports, key setup and opening links. The first full run of its release check, in Ghostty at seven sizes from 40×16 to 160×50, showed a port split across two rows in a machine's connect value. That was fixed, starting from a failing test, and the second full run showed the port on a row of its own. The new look was also checked in Windows Terminal that day, at 80×24, 60×20, 120×30 and 110×22, on the build from before that fix. Version 0.4.1 followed a day later with one fix: on a small terminal, an error row drawn late could push the field being typed in out of view.
+
+In December an audit of the project's written rules turned every rule a test can check into a test, and added a property test for each past fix and invariants for each module. Those tests found sixteen bugs, fixed in 0.4.2 on December 8:
+
+- Key paths and SSH config lines that Workbench read differently from OpenSSH or from the system, such as a carriage return inside a config line, which ended the line for Workbench and not for OpenSSH.
+- Keys typed right before Enter or Ctrl+S, which the action missed when the keys arrived together.
+- Four cases where a machine file that earlier versions loaded is now refused, such as a key path that starts with `-`. The changelog names each one.
+
+Version 0.4.3, released December 9, fixed eleven more: six for keys in the form, the two questions and the key picker, and five for saves, <code>ssh&nbsp;-G</code> and the saved alias state. A save keeps the previous backup until the new file is in place. A `Match exec` command that hangs now ends with <code>ssh&nbsp;-G</code>'s timeout, through a process group on Linux and a Job object on Windows. The key fixes were checked in Ghostty and in Windows Terminal, with a fixture script standing in for the key commands, and the save fixes in Ghostty.
+
+The suite grew from 1,141 tests at 0.3.4 to 2,119, and since December 8 CI runs it with four workers, which took the Windows job from 889 seconds to 342. On the 0.4.3 tag, 2,118 tests passed and 1 was skipped on Ubuntu, and 2,115 passed and 4 were skipped on Windows.
+
 ## Limits
 
 - macOS is untested.
 - On a Linux desktop, Workbench has been checked in one terminal, Ghostty on Arch Linux, with fixture scripts and no real SSH connection.
+- The 0.4 checks in a real terminal used fictional machines and simulated key presses. None connected to a real machine, and the release checks never pressed C, K or O; those keys were checked with fixture scripts on the pull requests that changed them.
+- Versions 0.4.2 and 0.4.3 are tags without a GitHub release page.
 - Saving rewrites the machine file in Workbench's own format, so comments and hand formatting are dropped. It asks before the first such save.
 - The Caps Lock fix was checked with simulated key presses, not a physical Caps Lock key.
 
 ## Sources
 
-The repository has been public under the MIT license since October 24, 2026. This page draws on these files on `main` as of October 31, 2026, and on my project notes:
+The repository has been public under the MIT license since October 24, 2026. This page draws on these files on `main` as of December 9, 2026, and on my project notes:
 
 - [README](https://github.com/jkosber/ssh-workbench/blob/main/README.md): features, platform support and install
 - [User guide](https://github.com/jkosber/ssh-workbench/blob/main/docs/guide.md): the machine file, every feature and troubleshooting
 - [Architecture notes](https://github.com/jkosber/ssh-workbench/blob/main/docs/architecture.md): how the code is organized and why
 - [Changelog](https://github.com/jkosber/ssh-workbench/blob/main/CHANGELOG.md): what changed in each release
-- [Release 0.3.4](https://github.com/jkosber/ssh-workbench/releases/tag/v0.3.4): the release notes and install command
+- [Version 0.4.3](https://github.com/jkosber/ssh-workbench/tree/v0.4.3): the tagged source that the README's install command points to
+- [Roadmap](https://github.com/jkosber/ssh-workbench/blob/main/docs/roadmap.md): each finished task with its pull request, and the open backlog
 - [Validation log](https://github.com/jkosber/ssh-workbench/blob/main/docs/validation.md): checks in real terminals and on real machines, including the Linux desktop checks
 - [Testing guide](https://github.com/jkosber/ssh-workbench/blob/main/docs/testing.md): the automated checks and the manual terminal checks
 - [CI runs](https://github.com/jkosber/ssh-workbench/actions): Ruff, tests, package build and installed-package check on Windows and Ubuntu

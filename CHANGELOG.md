@@ -1,5 +1,16 @@
 # Portfolio change record
 
+## December 9, 2026 — SSH Workbench page at 0.4.3
+
+- The SSH Workbench case study moves from version 0.3.4 to 0.4.3: the status, the Result line (2,119 automated tests, where it said 1,141 passed) and the updated date.
+- "What it does" gains the `?` key and describes the 0.4.0 screen: label rows instead of borders, one result line, the layout from 40 columns up with its changes at 60, 100 and 130 columns.
+- Design decisions: the status row says a hanging config command ends with `ssh -G`'s 10-second timeout, and the save row that a linked machine file stays a link, both since 0.4.3.
+- "How I worked" gains the release check: the built package installed on its own, a fixed key list in a real terminal driven by a coding agent, and since 0.4.1 a screenshot comparison with the previous release.
+- Testing gains releases 0.4.0 to 0.4.3: the port split the 0.4.0 release check found, the sixteen bugs the rules audit's tests found, the eleven fixes of 0.4.3, and the test counts on the 0.4.3 tag for each system.
+- Limits says the 0.4 terminal checks used fictional machines and simulated keys and connected to no real machine, and that 0.4.2 and 0.4.3 have no GitHub release page. Sources links the 0.4.3 tag and the roadmap in place of the 0.3.4 release page.
+
+Validation: `verify.sh --rendered` passed on the copy: 76 tests, a strict build of 23 pages, the script checks and the browser check on 20 routes and 47 check groups with no problems. The private-term scan found nothing on this page (its only hits are on the Proxmox and OpenWrt pages, which this change does not touch). Each new figure was read from the SSH Workbench repository at tag `v0.4.3`: its changelog, roadmap and validation log, and the tag's CI run for the two test counts. Not checked: physical devices, screen readers and WebKit.
+
 ## December 8, 2026 — agent instructions: rules into tests, repeated text removed
 
 - Five new test files turn rules that `CLAUDE.md` stated in prose into checks, each with a case that feeds it a violation: `tests/test_tools_limit.py` (a page's `tools` frontmatter names at most four tools; the template shows an explicit list whole), `tests/test_stylesheet_gradients.py` (every gradient in `portfolio.css` uses `--edge-shade`), `tests/test_external_resources.py` (pages, templates, their style attributes and style elements, every `srcset` entry, the stylesheet, the script and `mkdocs.yml` load no fonts, scripts, styles or images from another site), `tests/test_evidence_images.py` (each capture under `docs/assets/evidence/` sits in a project folder, ends in a real date and carries no text, time, Exif or XMP metadata) and `tests/test_redirects.py` (every redirect file under `docs/` has a `REDIRECTS` entry in `check-site.js`, and every entry has a file).
