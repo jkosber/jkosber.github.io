@@ -39,7 +39,7 @@ class FrontmatterImageSourceTests(unittest.TestCase):
         self.assert_build_fails(
             "technical-labs/ssh-workbench/: screenshot must have a src",
             "technical-labs/ssh-workbench.md",
-            "  src: assets/evidence/ssh-workbench/workbench-main-2026-10-22.webp\n",
+            "  src: assets/evidence/ssh-workbench/workbench-main-2026-11-23.webp\n",
             "",
         )
 
