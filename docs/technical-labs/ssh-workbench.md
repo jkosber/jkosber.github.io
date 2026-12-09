@@ -139,7 +139,6 @@ The repository has been public under the MIT license since October 24, 2026. Thi
 
 - [README](https://github.com/jkosber/ssh-workbench/blob/main/README.md): features, platform support and install
 - [User guide](https://github.com/jkosber/ssh-workbench/blob/main/docs/guide.md): the machine file, every feature and troubleshooting
-- [Architecture notes](https://github.com/jkosber/ssh-workbench/blob/main/docs/architecture.md): how the code is organized and why
 - [Changelog](https://github.com/jkosber/ssh-workbench/blob/main/CHANGELOG.md): what changed in each release
 - [Version 0.4.3](https://github.com/jkosber/ssh-workbench/tree/v0.4.3): the tagged source that the README's install command points to
 - [Roadmap](https://github.com/jkosber/ssh-workbench/blob/main/docs/roadmap.md): each finished task with its pull request, and the open backlog
