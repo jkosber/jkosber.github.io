@@ -13,7 +13,7 @@ roles:
     intro: "On-site help desk coordinator for ERMCO, an electrical contractor, at a data center construction project. Contracted through Vaco by Highspring."
     bullets:
       - Helped field and office staff with login problems, software access and peripherals
-      - Troubleshot printers, copiers, network cabling and Wi-Fi
+      - Troubleshot printers, copiers, cabling and Wi-Fi
       - "Set up mobile devices: app installs and account setup"
       - "Supported users of the project's construction apps: Autodesk Build, Revizto and FCA Freedom Worker"
   - id: verizon-conversions
