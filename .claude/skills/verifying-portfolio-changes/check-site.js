@@ -349,7 +349,7 @@ async (page) => {
   // three featured case studies, one compact row of class links without illustrations and a card per role.
   // The hero scene is gone (approved Oct 23).
   const expectedClasses = ['NETI 109', 'SVAD 111', 'CSIA 115', 'CSIA 210', 'CSIA 105', 'SDEV 120'];
-  const FACT_TITLES = ['CompTIA A+ and Security+', 'IT Support Contractor', 'B.S. in Informatics, Indiana University'];
+  const FACT_TITLES = ['CompTIA A+ and Security+', 'Help Desk Coordinator', 'B.S. in Informatics, Indiana University'];
   // Each featured case study and its class label, in nav order (the Snort lab is not featured).
   const STUDIES = [
     ['/technical-labs/aws-linux-infrastructure/', 'SVAD 111 Linux and Virtualization Technologies'],
@@ -440,7 +440,7 @@ async (page) => {
     if (home.classLinks !== 6) fail(`${where}: ${home.classLinks} class links in ul.classes, expected 6`);
     if (home.codes.join('|') !== expectedClasses.join('|')) fail(`${where}: class codes ${home.codes.join(', ')}`);
     if (home.classImages) fail(`${where}: ${home.classImages} image(s) in the class row, expected none`);
-    if (home.roles.length !== 2) fail(`${where}: ${home.roles.length} role cards, expected 2`);
+    if (home.roles.length !== 3) fail(`${where}: ${home.roles.length} role cards, expected 3`);
     home.roles.forEach((image, index) => {
       if (!image || !image.src.includes('assets/roles/') || image.alt !== '') fail(`${where}: role card ${index + 1} image ${JSON.stringify(image)}`);
     });
@@ -717,9 +717,9 @@ async (page) => {
     if (!widened.linkVisible) fail('railWidened: the first contents link is not visible after widening from 1024 to 1366');
   }
 
-  // Experience: both roles on one page, Ladd Dental in the gate 2 wording plus the master resume's
-  // points (Oct 23), the Verizon contract ending October 2026, and the homepage linking each role
-  // with its one-line summary.
+  // Experience: every role on one page, the current one first; Ladd Dental in the gate 2 wording plus
+  // the master resume's points (Oct 23), the Verizon contract ending October 2026, the ERMCO role open
+  // since December 2026, and the homepage linking each role with its one-line summary.
   const LADD_BULLETS = [
     'Handled 20+ tickets a week: workstations, printers, peripherals, network problems and the clinical software, through Level RMM or onsite',
     'Wrote up each ticket in ClickUp: symptoms, steps tried, the fix and any follow-up',
@@ -731,7 +731,7 @@ async (page) => {
     'Set up accounts and roles in the clinical software and installed it on workstations',
     'Reinforced secure habits with staff: workstation handling, password hygiene and protecting patient information',
   ];
-  const ROLE_DATES = { 'verizon-conversions': 'July 2026 to October 2026', 'ladd-dental': 'November 2025 to May 2026' };
+  const ROLE_DATES = { 'ermco-help-desk': 'December 2026 to present', 'verizon-conversions': 'July 2026 to October 2026', 'ladd-dental': 'November 2025 to May 2026' };
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto(BASE + '/experience/');
   const roles = await page.evaluate(async () => {
@@ -754,7 +754,7 @@ async (page) => {
     });
   });
   result.checks.experience = roles.map((role) => `${role.id}: ${role.bullets.length} bullets`);
-  if (roles.map((role) => role.id).join('|') !== 'verizon-conversions|ladd-dental') fail(`experience: roles ${roles.map((role) => role.id).join(', ')}`);
+  if (roles.map((role) => role.id).join('|') !== 'ermco-help-desk|verizon-conversions|ladd-dental') fail(`experience: roles ${roles.map((role) => role.id).join(', ')}`);
   for (const role of roles) {
     for (const field of ['title', 'organization', 'dates']) if (!role[field]) fail(`experience #${role.id}: no ${field}`);
     if (ROLE_DATES[role.id] && role.dates !== ROLE_DATES[role.id]) fail(`experience #${role.id}: dates "${role.dates}", expected "${ROLE_DATES[role.id]}"`);
@@ -790,11 +790,27 @@ async (page) => {
     link: [...entry.querySelectorAll('a')].map((link) => { const url = new URL(link.href); return url.pathname + url.hash; }),
     summary: (entry.querySelector('.role-summary') || { textContent: '' }).textContent.replace(/\s+/g, ' ').trim(),
   })));
-  ['/experience/#verizon-conversions', '/experience/#ladd-dental'].forEach((target, index) => {
+  ['/experience/#ermco-help-desk', '/experience/#verizon-conversions', '/experience/#ladd-dental'].forEach((target, index) => {
     const entry = homeRoles[index];
     if (!entry || !entry.link.includes(target)) fail(`experience: homepage role ${index + 1} does not link to ${target}`);
     else if (entry.summary.split(' ').length < 8) fail(`experience: homepage role ${index + 1} summary is "${entry.summary}"`);
   });
+
+  // Three role cards at 1440 px: the current role spans the row and the two earlier roles share the
+  // row below it, so no slot stays empty.
+  const roleRow = await page.evaluate(() => {
+    const grid = document.querySelector('.home-experience .role-cards');
+    const box = (element) => { const rect = element.getBoundingClientRect(); return { top: Math.round(rect.top), bottom: Math.round(rect.bottom), left: Math.round(rect.left), right: Math.round(rect.right) }; };
+    return grid ? { grid: box(grid), cards: [...grid.querySelectorAll('.role-card')].map(box) } : null;
+  });
+  result.checks.roleRow = roleRow;
+  if (!roleRow || roleRow.cards.length !== 3) fail(`roleRow @1440: ${roleRow ? roleRow.cards.length : 'no'} role cards, expected 3`);
+  else {
+    const [current, second, third] = roleRow.cards;
+    if (Math.abs(current.left - roleRow.grid.left) > 1 || Math.abs(current.right - roleRow.grid.right) > 1) fail(`roleRow @1440: the current role's card runs from ${current.left} to ${current.right}px, expected the row's ${roleRow.grid.left} to ${roleRow.grid.right}px`);
+    if (second.top < current.bottom) fail(`roleRow @1440: the second card starts at ${second.top}px, above the end of the current role's card at ${current.bottom}px`);
+    if (Math.abs(second.top - third.top) > 1 || second.right > third.left) fail(`roleRow @1440: the two earlier roles are not side by side (${JSON.stringify(second)} and ${JSON.stringify(third)})`);
+  }
 
   // About: one page with certifications, education and a single skills table. Both certifications
   // share one look, and each links to its public Credly badge.
