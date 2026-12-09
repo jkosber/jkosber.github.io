@@ -11,11 +11,11 @@ summary:
   source: {label: "GitHub repository", url: "https://github.com/jkosber/ssh-workbench"}
 updated: "December 9, 2026"
 screenshot:
-  src: assets/evidence/ssh-workbench/workbench-main-2026-10-22.webp
+  src: assets/evidence/ssh-workbench/workbench-main-2026-11-23.webp
   width: 900
-  height: 413
-  alt: "SSH Workbench in Windows Terminal. The header counts 5 machines: 3 online, 1 offline and 1 can't check. The Machines list shows Web server, Lab box, Storage NAS, Build runner and Garage Pi, each with its alias or address on the right. The details pane for Lab box shows one row per field: ID, name, status Online at 192.0.2.20, a direct connection, two addresses, user, port 2222, key file and two links. The footer lists Connect, Link, Add, Edit, Delete, Key, Check and Quit."
-  caption: "Version 0.3.0 in Windows Terminal, October 22, 2026, with fictional machines and statuses from a stand-in checker"
+  height: 398
+  alt: "SSH Workbench in Windows Terminal. The header counts 5 machines: 1 can't check, 1 offline and 3 online. Under a label row reading machines and 2/5, the list shows Web server, Lab box, Storage NAS, Build runner and Garage Pi, each with a status symbol on the left and its alias or address on the right, with Lab box selected. The details for Lab box show its ID in the label row, then status online at 192.0.2.20, a direct connection as admin on port 2222, a key file, two addresses and two links, Dashboard and Docs. The footer lists connect, link, add, edit, delete, key, check, keys and quit."
+  caption: "The look since version 0.4.0, in Windows Terminal at 110×22 on November 23, 2026, with fictional machines and statuses from a stand-in checker"
 ---
 
 # SSH Workbench
