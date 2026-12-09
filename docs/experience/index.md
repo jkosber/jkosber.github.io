@@ -9,13 +9,13 @@ roles:
     dates: December 2026 to present
     image: assets/roles/site-help-desk.svg
     icon: support
-    summary: "On-site IT support for field and office staff at a data center construction project: logins and software access, printer and network problems, mobile device setup and construction software."
+    summary: "On-site IT support for field and office staff at a data center construction project: logins and software access, printers and network problems, mobile device setup and construction apps such as Autodesk Build and Revizto."
     intro: "On-site help desk coordinator for ERMCO, an electrical contractor, at a data center construction project. Contracted through Vaco by Highspring."
     bullets:
       - Helped field and office staff with login problems, software access and peripherals
-      - Troubleshot printer and local network problems
+      - Troubleshot printers, copiers, network cabling and Wi-Fi
       - "Set up mobile devices: app installs and account setup"
-      - Supported users of the project's construction software
+      - "Supported users of the project's construction apps: Autodesk Build, Revizto and FCA Freedom Worker"
   - id: verizon-conversions
     title: IT Support Contractor
     organization: Vaco by Highspring, at Verizon
