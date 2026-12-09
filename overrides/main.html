@@ -79,7 +79,7 @@
             {% for project in section.children if project.url != page.url and not project.meta.detail %}{{ project_row(project, 2) }}{% endfor %}
           </ul>
           {% endfor %}
-          <p class="related-link">Healthcare and retail IT work is on the <a href="{{ 'experience/' | url }}">Professional experience</a> page.</p>
+          <p class="related-link">Construction, retail and healthcare IT work is on the <a href="{{ 'experience/' | url }}">Professional experience</a> page.</p>
         </div>
       {% elif page and page.meta.layout == 'coursework' %}
         <section class="page-head band" style="--title-chars: {{ title_chars(page_title) }}"><div class="wrap page-heading">{{ page.content }}</div></section>

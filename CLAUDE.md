@@ -21,7 +21,7 @@ Python commands run the venv's interpreter; the system interpreter has no `pip` 
 | Path | Note |
 |---|---|
 | `hooks/` | Authors write plain Markdown: `class_sections.py` builds the Strongest work panels and closed lab modules, `reading_accessibility.py` the scroll regions around tables and code. |
-| `docs/experience/index.md` | Both roles, in `roles` frontmatter; the homepage reads the same data |
+| `docs/experience/index.md` | Every role, newest first, in `roles` frontmatter; the homepage reads the same data |
 
 ## Frontmatter
 
