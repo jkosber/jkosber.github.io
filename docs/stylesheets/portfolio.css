@@ -232,7 +232,8 @@ p { max-width: 35em; }
   .feature { padding: 0 min(1.25rem, 28px - .5rem) 1.5rem; }
   .minor { padding: 1.5rem min(1.25rem, 28px - .5rem); }
   /* Headings are capped to their column like page titles: 10 letters, "Contractor" and "Coursework", times
-     --title-glyph. Only enlarged text reaches the cap. */
+     --title-glyph. Only enlarged text reaches the cap. "Coordinator", 11 letters, measured whole at 200% text
+     on a 320 px phone under the same cap. */
   .feature, .minor, .role-card, .section-head { container-type: inline-size; }
   .section-head h2 { font-size: min(clamp(1.625rem, 2.6vw, var(--t-h2)), 100cqi / (10 * var(--title-glyph))); }
   .feature h3, .minor h3, .role-card h3 { font-size: min(var(--t-h3), 100cqi / (10 * var(--title-glyph))); }
@@ -305,7 +306,8 @@ p { max-width: 35em; }
 .role-points li { margin: 0; padding-left: .25rem; }
 .role-points li + li { margin-top: .625rem; }
 @media (max-width: 760px) {
-  /* The role title is capped to the card like a page title, by 10 letters ("Contractor"). */
+  /* The role title is capped to the card like a page title, by 10 letters ("Contractor"); "Coordinator", 11
+     letters, measured whole at 200% text on a 320 px phone under the same cap. */
   .role { grid-template-columns: minmax(0, 1fr); gap: var(--s3); padding: 1.5rem min(1.25rem, 5vw); container-type: inline-size; }
   .role > .role-art { width: 10rem; }
   .role-body h2 { font-size: min(var(--t-h3), 100cqi / (10 * var(--title-glyph))); }

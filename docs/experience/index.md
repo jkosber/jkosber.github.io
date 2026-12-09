@@ -1,6 +1,6 @@
 ---
 title: Professional experience
-description: IT support experience on a data center construction site, in retail technology conversions and in healthcare offices.
+description: IT support experience on a data center construction project, in retail technology conversions and in healthcare offices.
 layout: experience
 roles:
   - id: ermco-help-desk
@@ -9,13 +9,13 @@ roles:
     dates: December 2026 to present
     image: assets/roles/site-help-desk.svg
     icon: support
-    summary: "On-site IT support for field and office staff at a data center construction project: logins and software access, printers and network problems, mobile device setup and construction software."
-    intro: "On-site help desk coordinator for ERMCO, an electrical contractor, at a data center construction project, as a contractor through Vaco by Highspring."
+    summary: "On-site IT support for field and office staff at a data center construction project: logins and software access, printer and network problems, mobile device setup and construction software."
+    intro: "On-site help desk coordinator for ERMCO, an electrical contractor, at a data center construction project. Contracted through Vaco by Highspring."
     bullets:
       - Helped field and office staff with login problems, software access and peripherals
-      - Troubleshot printer and local network problems on site
-      - Set up mobile devices for field and office users, from app installs to account setup
-      - Gave users front-end support for the project's construction software
+      - Troubleshot printer and local network problems
+      - "Set up mobile devices: app installs and account setup"
+      - Supported users of the project's construction software
   - id: verizon-conversions
     title: IT Support Contractor
     organization: Vaco by Highspring, at Verizon
@@ -52,4 +52,4 @@ roles:
 
 # Professional experience
 
-Three IT support roles, for a data center construction site, retail stores and dental offices: help desk requests, workstation and mobile device setup, printers and network troubleshooting.
+Three IT support roles, for a data center construction project, retail stores and dental offices: help desk requests, workstation and mobile device setup, printers and network troubleshooting.
