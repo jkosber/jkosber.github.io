@@ -94,9 +94,9 @@ The datacenter firewall is on, with seven accept rules for lab traffic, DNS and 
 
 <figure class="evidence-figure">
   <div class="evidence-scroll" role="region" tabindex="0" aria-label="Proxmox firewall defaults, September 22, 2026; scroll horizontally if needed">
-    <img src="../../assets/evidence/homelab/firewall-options-2026-09-22.webp" width="900" height="240" alt="Proxmox firewall options with firewall enabled, input policy DROP, output policy ACCEPT and forward policy ACCEPT." loading="lazy">
+    <img src="../../assets/evidence/homelab/firewall-options-2026-09-22.png" width="900" height="240" alt="Proxmox firewall options with firewall enabled, input policy DROP, output policy ACCEPT and forward policy ACCEPT." loading="lazy">
   </div>
-  <figcaption>Datacenter firewall defaults on September 22, 2026. <a href="../../assets/evidence/homelab/firewall-options-2026-09-22.webp">Open full size</a>.</figcaption>
+  <figcaption>Datacenter firewall defaults on September 22, 2026. <a href="../../assets/evidence/homelab/firewall-options-2026-09-22.png">Open full size</a>.</figcaption>
 </figure>
 
 ## Health check {#recorded-validation}

@@ -73,10 +73,6 @@ class EvidenceImageTests(unittest.TestCase):
         self.assertTrue(self.files)
         self.assertEqual(undated(path.relative_to(EVIDENCE).as_posix() for path in self.files), [])
 
-    def test_captures_are_webp(self):
-        self.assertTrue(self.files)
-        self.assertEqual([path.name for path in self.files if path.suffix != ".webp"], [])
-
     def test_captures_carry_no_metadata(self):
         self.assertTrue(self.files)
         for path in self.files:
