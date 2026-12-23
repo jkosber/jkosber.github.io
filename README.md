@@ -42,7 +42,7 @@ Project rows, the homepage feature panels, class tiles and the Coursework index 
 | Caching | `hooks/asset_versions.py` adds content hashes to the CSS and JS URLs, so a returning visitor never pairs new HTML with an old stylesheet |
 | Stylesheet | The same hook publishes `portfolio.css` without its comments and indentation; the source keeps both |
 | Fonts | Pages preload `sora-core.woff2` and `manrope-core.woff2`, 15 KB each, cut from the `-latin` files to the characters the pages use. Another accented letter or symbol loads the full file for its font |
-| Next page | Chrome and Edge fetch a page when a link to it is hovered or pressed (speculation rules, prefetch only); other browsers load it on the click |
+| Next page | Chrome and Edge fetch a page's HTML before the click (speculation rules, prefetch only): when its link is hovered or pressed, and on phones also when the link is in view after scrolling stops. Other browsers load it on the click |
 | Page weight | `tests/test_page_weight.py` builds the site and fails on a page over its budget for bytes, image size or requests, an image without dimensions or a main font that is not preloaded |
 | Tables and code | `hooks/reading_accessibility.py` makes them keyboard-scrollable and names them after the preceding heading |
 | Motion | A short rise on the homepage intro, a fade-up on homepage screenshots and project rows as they scroll in, a 2 px lift on hovered project rows and class tiles, and lightbox, menu and page transitions; nothing loops or runs past half a second, and `prefers-reduced-motion` turns it all off |

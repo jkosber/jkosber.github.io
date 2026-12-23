@@ -4,13 +4,13 @@
 
 - Fonts: pages preload `sora-core.woff2` and `manrope-core.woff2`, 15 KB each instead of 25 KB, cut to the characters the pages use. The full files are now the `Sora Latin` and `Manrope Latin` families, next in the font stacks, and load only for another accented letter or symbol. A first version split one family by `unicode-range`; it made Chrome take about 1.5 times as long to lay out text and was replaced.
 - Stylesheet: `hooks/asset_versions.py` publishes `portfolio.css` without comments and indentation, 9.2 KB compressed instead of 14.1 KB. The source is unchanged.
-- Next page: Chrome and Edge fetch a page of the site when its link is hovered or pressed. Prefetch only, so no script runs and no image loads before the click.
-- Script: the sticky header's height is set where it is used instead of on `<html>`, where each change restyled the whole page, and tables in closed lab modules are measured when a module opens instead of at load. NETI 109 loads with 5 layouts instead of 10.
-- Images: the last three PNG captures (AWS, Proxmox firewall, DHCPv6) and the homepage dashboard are re-encoded as lossless WebP with identical pixels, 40 KB less in total. The three old `.png` addresses are gone; no page linked them.
+- Next page: Chrome and Edge fetch a page of the site before the click, when its link is hovered or pressed. On phones Chrome also fetches links in view after scrolling stops, so a phone visitor can download the HTML of a few pages they don't open, 3 to 14 KB each. Prefetch only: no script runs and no image loads before the click.
+- Script: the sticky header's height is set where it is used instead of on `<html>`, where each change restyled the whole page, and tables in closed lab modules are measured when a module opens instead of at load. NETI 109 loads with about half as many layouts.
+- Images: the last three PNG captures (AWS, Proxmox firewall, DHCPv6) and the homepage dashboard are re-encoded as lossless WebP with identical pixels, 40 KB less in total. The pages that show them link the new files; the old `.png` addresses return 404.
 - Favicon: the `.ico` link names one size, so Chrome loads only the SVG that the header already uses.
 - Tests, committed first and failing: `tests/test_page_weight.py` (budgets per built page of 65,000 bytes for page, CSS, script and fonts, 60,000 per image and 10 requests; image dimensions; main fonts preloaded and without a `unicode-range`), `tests/test_asset_versions.py`, `tests/test_prefetch_rules.py`, and captures must be WebP in `tests/test_evidence_images.py`. The script and favicon changes have no test of their own.
 
-| Phone, 150 ms and 1.6 Mbps, median of 9 | First paint | Largest paint | Loads with a layout shift | Transfer |
+| Phone, 150 ms and 1.6 Mbps, median of 9 | First paint | Largest paint | Loads with a layout shift | Transfer, before any prefetch |
 |---|---|---|---|---|
 | Homepage | 704 to 624 ms | 776 to 624 ms | 7 of 9 to 0 of 9 | 136 to 106 KB |
 | Proxmox homelab | 712 to 636 ms | 900 to 772 ms | 9 of 9 to 5 of 9, at most 0.034 | 130 to 99 KB |
