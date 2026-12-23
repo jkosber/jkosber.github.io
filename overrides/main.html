@@ -13,7 +13,7 @@
   <meta name="description" content="{{ page_description | e }}">
   {% if not page %}<meta name="robots" content="noindex">{% endif %}
   {% if page and page.canonical_url %}<link rel="canonical" href="{{ page.canonical_url }}">{% endif %}
-  <link rel="icon" href="{{ 'assets/favicon.ico' | url }}" sizes="16x16 32x32 48x48">
+  <link rel="icon" href="{{ 'assets/favicon.ico' | url }}" sizes="32x32">{# One size, or Chrome loads this file as well as the SVG the header already uses. #}
   <link rel="icon" href="{{ 'assets/favicon-16.png' | url }}" type="image/png" sizes="16x16">
   <link rel="icon" href="{{ 'assets/favicon-32.png' | url }}" type="image/png" sizes="32x32">
   <link rel="icon" href="{{ 'assets/favicon.svg' | url }}" type="image/svg+xml" sizes="any">
