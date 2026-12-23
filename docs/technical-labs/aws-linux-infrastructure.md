@@ -88,9 +88,9 @@ The final report lists four problems and what fixed them:
 
 <figure class="evidence-figure">
   <div class="evidence-scroll" role="region" tabindex="0" aria-label="AdventureWorks search results; scroll horizontally if needed">
-    <img src="../../assets/evidence/aws/mountain-300-results-2026-05-08.png" width="670" height="390" alt="AdventureWorks application displaying 4 Results: Mountain-300 Black products 785, 786, 787 and 788 in sizes 38, 40, 44 and 48." loading="lazy">
+    <img src="../../assets/evidence/aws/mountain-300-results-2026-05-08.webp" width="670" height="390" alt="AdventureWorks application displaying 4 Results: Mountain-300 Black products 785, 786, 787 and 788 in sizes 38, 40, 44 and 48." loading="lazy">
   </div>
-  <figcaption>The Mountain-300 search in the final report, May 8, 2026, cropped to the results. <a href="../../assets/evidence/aws/mountain-300-results-2026-05-08.png">Open full size</a>.</figcaption>
+  <figcaption>The Mountain-300 search in the final report, May 8, 2026, cropped to the results. <a href="../../assets/evidence/aws/mountain-300-results-2026-05-08.webp">Open full size</a>.</figcaption>
 </figure>
 
 ## Limits and what to change {#scope-and-follow-up-ideas}
