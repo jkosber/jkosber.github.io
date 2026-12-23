@@ -22,6 +22,8 @@
   <link rel="preload" href="{{ 'assets/fonts/manrope-core.woff2' | url }}" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="{{ 'stylesheets/portfolio.css' | url }}?v={{ portfolio_asset_versions.css }}">
   <script src="{{ 'javascripts/portfolio.js' | url }}?v={{ portfolio_asset_versions.js }}"></script>
+  {# Chrome and Edge fetch a page of this site when a link to it is hovered or pressed; other browsers ignore this. #}
+  <script type="speculationrules">{"prefetch": [{"where": {"and": [{"href_matches": "/*"}, {"not": {"href_matches": "/assets/*"}}]}, "eagerness": "moderate"}]}</script>
   {% if page %}
   <meta property="og:title" content="{{ full_title | striptags | e }}">
   <meta property="og:description" content="{{ page_description | e }}">
