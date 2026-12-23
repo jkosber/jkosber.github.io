@@ -16,7 +16,6 @@ IMAGE_BUDGET = 60_000
 REQUEST_BUDGET = 10
 
 FONT_FACE = re.compile(r"@font-face\s*{([^}]*)}")
-FONT_FAMILY = re.compile(r"font-family:\s*([^;]+);")
 FONT_URL = re.compile(r"""url\(\s*["']?([^"')]+\.woff2)""")
 TAG = re.compile(r"<(link|script|img)\b[^>]*>")
 
@@ -31,13 +30,17 @@ def sent(path):
     return len(data) if path.suffix in {".woff2", ".webp", ".png", ".jpg", ".avif"} else len(gzip.compress(data, 6))
 
 
-def font_files(sheet):
-    """Each family in a stylesheet with the font files its faces name."""
-    families = {}
+def font_problems(sheet, preloaded):
+    """A face with a unicode-range loads on demand and belongs in a fallback family; the others carry the page's
+    text. Late, they move it, and with a unicode-range Chrome takes about 1.5 times as long to lay it out."""
+    found = []
     for face in FONT_FACE.findall(sheet.read_text(encoding="utf-8")):
-        family = FONT_FAMILY.search(face).group(1).strip("'\" ")
-        families.setdefault(family, set()).update((sheet.parent / url).resolve() for url in FONT_URL.findall(face))
-    return families
+        path = (sheet.parent / FONT_URL.search(face).group(1)).resolve()
+        if "unicode-range" in face and path in preloaded:
+            found.append(f"{path.name} is preloaded and has a unicode-range")
+        elif "unicode-range" not in face and path not in preloaded:
+            found.append(f"{path.name} is not preloaded")
+    return found
 
 
 def over_budget(site, page):
@@ -48,13 +51,7 @@ def over_budget(site, page):
     local = lambda url: site / urlsplit(urljoin(base, url)).path.lstrip("/")
     tags = [(match.group(1), match.group(0)) for match in TAG.finditer(html)]
     code = {local(attribute(tag, "href")) for name, tag in tags if name == "link" and attribute(tag, "rel") in {"preload", "stylesheet"}}
-    # Text in a family without a preloaded file is drawn in a fallback font first, then moves.
-    found = [
-        f"{base}: no {family} file is preloaded"
-        for sheet in sorted(path for path in code if path.suffix == ".css")
-        for family, files in font_files(sheet).items()
-        if not files & code
-    ]
+    found = [f"{base}: {problem}" for sheet in sorted(path for path in code if path.suffix == ".css") for problem in font_problems(sheet, code)]
     code |= {local(attribute(tag, "src")) for name, tag in tags if name == "script" and attribute(tag, "src")}
     images = [tag for name, tag in tags if name == "img"]
     eager = {local(attribute(tag, "src")) for tag in images if attribute(tag, "loading") != "lazy"}
@@ -84,14 +81,18 @@ class PageWeightTests(unittest.TestCase):
             (site / "big.webp").write_bytes(b"\0" * (IMAGE_BUDGET + 1))
             (site / "big.woff2").write_bytes(b"\0" * CODE_BUDGET)
             (site / "late.woff2").write_bytes(b"\0")
-            (site / "a.css").write_text("@font-face { font-family: Big; src: url('big.woff2'); }\n@font-face { font-family: 'Late'; src: url(late.woff2); }", encoding="utf-8")
+            (site / "a.css").write_text(
+                "@font-face { font-family: Big; src: url('big.woff2'); unicode-range: U+0020-007E; }\n"
+                "@font-face { font-family: Late; src: url(late.woff2); }\n"
+                "@font-face { font-family: Rest; src: url(rest.woff2); unicode-range: U+00A1-00FF; }\n", encoding="utf-8")
             icons = "".join(f'<img src="{number}.webp" width="1" height="1">' for number in range(REQUEST_BUDGET))
             for number in range(REQUEST_BUDGET):
                 (site / f"{number}.webp").write_bytes(b"\0")
             page = site / "index.html"
             page.write_text(f'<link rel="stylesheet" href="a.css?v=1"><link rel="preload" href="big.woff2">{icons}<img src="big.webp" loading="lazy">', encoding="utf-8")
             self.assertEqual([re.sub(r"\d+ bytes of", "N bytes of", problem) for problem in over_budget(site, page)], [
-                "/index.html: no Late file is preloaded",
+                "/index.html: big.woff2 is preloaded and has a unicode-range",
+                "/index.html: late.woff2 is not preloaded",
                 "/index.html: N bytes of page, CSS, JavaScript and fonts",
                 "/index.html: 13 requests before scrolling",
                 f"/index.html: big.webp is {IMAGE_BUDGET + 1} bytes",
