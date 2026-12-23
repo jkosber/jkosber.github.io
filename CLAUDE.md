@@ -21,6 +21,8 @@ Python commands run the venv's interpreter; the system interpreter has no `pip` 
 | Path | Note |
 |---|---|
 | `hooks/` | Authors write plain Markdown: `class_sections.py` builds the Strongest work panels and closed lab modules, `reading_accessibility.py` the scroll regions around tables and code. |
+| `docs/assets/fonts/` | Pages load the `-core` files; the `-latin` files are the fallback for other characters. The README has the command that remakes them |
+| `tests/test_page_weight.py` | Byte, image and request budgets per page. Raise one only for a page meant to weigh more, and say so in `CHANGELOG.md` |
 | `docs/experience/index.md` | Every role, newest first, in `roles` frontmatter; the homepage reads the same data |
 
 ## Frontmatter

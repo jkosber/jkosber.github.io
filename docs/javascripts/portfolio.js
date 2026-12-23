@@ -8,10 +8,14 @@ document.addEventListener('DOMContentLoaded', () => {
   const header = document.querySelector('.site-header');
   const mobile = window.matchMedia('(max-width: 960px)');
 
-  // Keep anchor targets clear of a wrapped or enlarged sticky header.
+  const contents = document.querySelector('details.contents');
+
+  // Keep anchor targets and the contents rail clear of a wrapped or enlarged sticky header. The height goes only
+  // where it is used: set on <html>, a custom property is inherited and restyles every element on the page.
   const updateHeaderOffset = () => {
     const height = getComputedStyle(header).position === 'sticky' ? header.getBoundingClientRect().height : 0;
-    document.documentElement.style.setProperty('--header-height', `${height}px`);
+    document.documentElement.style.scrollPaddingTop = `calc(${height}px + 2rem)`;
+    contents?.style.setProperty('--header-height', `${height}px`);
   };
 
   if (toggle && menu) {
@@ -58,7 +62,6 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // The contents list starts closed where it sits above the article instead of beside it, and
   // follows the layout when the window crosses that width, as when a tablet rotates.
-  const contents = document.querySelector('details.contents');
   if (contents) {
     const stacked = window.matchMedia('(max-width: 1100px)');
     if (stacked.matches) contents.open = false;
@@ -189,8 +192,8 @@ document.addEventListener('DOMContentLoaded', () => {
     const regionObserver = new ResizeObserver((entries) => {
       for (const entry of entries) updateRegion(entry.target.closest('.table-scroll, .evidence-scroll'));
     });
+    // Observing reports each region's size before the first paint; one in a closed lab module waits until it opens.
     for (const region of scrollers) {
-      updateRegion(region);
       region.addEventListener('blur', () => updateRegion(region));
       regionObserver.observe(region);
       if (region.firstElementChild) regionObserver.observe(region.firstElementChild);
