@@ -1,5 +1,9 @@
-@font-face { font-family: Sora; font-style: normal; font-weight: 400 700; font-display: swap; src: url('../assets/fonts/sora-latin.woff2') format('woff2'); }
-@font-face { font-family: Manrope; font-style: normal; font-weight: 400 800; font-display: swap; src: url('../assets/fonts/manrope-latin.woff2') format('woff2'); }
+/* The core files hold the characters the pages use and are preloaded. The latin files load only for a page that
+   needs another accented letter or symbol; the README has the command that makes the core files. */
+@font-face { font-family: Sora; font-style: normal; font-weight: 400 700; font-display: swap; src: url('../assets/fonts/sora-core.woff2') format('woff2'); unicode-range: U+0020-007E, U+00A0, U+00A9, U+00B0, U+00B7, U+00D7, U+2013-2014, U+2018-201E, U+2022, U+2026, U+20AC, U+2122, U+2191, U+2193, U+2212; }
+@font-face { font-family: Sora; font-style: normal; font-weight: 400 700; font-display: swap; src: url('../assets/fonts/sora-latin.woff2') format('woff2'); unicode-range: U+00A1-00A8, U+00AA-00AF, U+00B1-00B6, U+00B8-00D6, U+00D8-00FF, U+0102, U+0131, U+0152-0153, U+02C6, U+02DA, U+02DC, U+2039-203A, U+2044, U+2215; }
+@font-face { font-family: Manrope; font-style: normal; font-weight: 400 800; font-display: swap; src: url('../assets/fonts/manrope-core.woff2') format('woff2'); unicode-range: U+0020-007E, U+00A0, U+00A9, U+00B0, U+00B7, U+00D7, U+2013-2014, U+2018-201E, U+2022, U+2026, U+20AC, U+2122, U+2191, U+2193, U+2212; }
+@font-face { font-family: Manrope; font-style: normal; font-weight: 400 800; font-display: swap; src: url('../assets/fonts/manrope-latin.woff2') format('woff2'); unicode-range: U+00A1-00A8, U+00AA-00AF, U+00B1-00B6, U+00B8-00D6, U+00D8-00FF, U+0102, U+0131, U+0152-0153, U+02C6, U+02DA, U+02DC, U+2039-203A, U+2044, U+2215; }
 
 :root {
   /* Color: the page, then bands, panels and raised fills above it, and wells set into panels. */
