@@ -26,7 +26,7 @@ uv pip sync --python .venv requirements.txt   # after cloning and whenever requi
 | `docs/technical-labs/` | Personal projects and the four coursework case studies |
 | `docs/coursework/` | Coursework index and one page per class |
 | `overrides/` | Page shell, homepage, 404 page and shared macros |
-| `hooks/` | Build hooks: asset cache-busting, tool logos, class page panels and lab modules, and accessible tables and code |
+| `hooks/` | Build hooks: asset cache-busting and the published stylesheet, tool logos, class page panels and lab modules, and accessible tables and code |
 | `tests/` | Unit tests for the hooks, the stylesheet's tokens and rules, class page order and copy vocabulary |
 | `.claude/` | Claude Code project settings and skills |
 | `CLAUDE.md` | Maintenance rules: content, privacy, design system, verification |
@@ -40,10 +40,26 @@ Project rows, the homepage feature panels, class tiles and the Coursework index 
 | Without JavaScript | All content and navigation work. The script adds the mobile menu, the "On this page" contents and section tracking, back-to-top, the screenshot lightbox and opening lab modules before printing, and keeps table and screenshot wrappers focusable only while they scroll |
 | Layout stability | The script loads in the head and marks the page before first paint; the menu button's space is reserved so nothing shifts |
 | Caching | `hooks/asset_versions.py` adds content hashes to the CSS and JS URLs, so a returning visitor never pairs new HTML with an old stylesheet |
+| Stylesheet | The same hook publishes `portfolio.css` without its comments and indentation; the source keeps both |
+| Fonts | Pages preload `sora-core.woff2` and `manrope-core.woff2`, 15 KB each, cut from the `-latin` files to the characters the pages use. Another accented letter or symbol loads the full file for its font |
+| Next page | Chrome and Edge fetch a page when a link to it is hovered or pressed (speculation rules, prefetch only); other browsers load it on the click |
+| Page weight | `tests/test_page_weight.py` builds the site and fails on a page over its budget for bytes, image size or requests, an image without dimensions or a main font that is not preloaded |
 | Tables and code | `hooks/reading_accessibility.py` makes them keyboard-scrollable and names them after the preceding heading |
 | Motion | A short rise on the homepage intro, a fade-up on homepage screenshots and project rows as they scroll in, a 2 px lift on hovered project rows and class tiles, and lightbox, menu and page transitions; nothing loops or runs past half a second, and `prefers-reduced-motion` turns it all off |
 | Print | White background, compact type, author name, email and site on every page; the header, footer, contents, buttons and the class page and role illustrations are hidden, and folded lab modules print open |
 | Assets | Fonts, artwork and scripts are local. No third-party requests |
+
+To remake the core fonts, for example with more characters:
+
+```bash
+for font in sora manrope; do
+  uvx --from 'fonttools[woff]' pyftsubset docs/assets/fonts/$font-latin.woff2 \
+    --unicodes=U+0020-007E,U+00A0,U+00A9,U+00B0,U+00B7,U+00D7,U+2013-2014,U+2018-201E,U+2022,U+2026,U+20AC,U+2122,U+2191,U+2193,U+2212 \
+    --layout-features=kern,liga,tnum,calt,ccmp,mark,mkmk,locl --flavor=woff2 --output-file=docs/assets/fonts/$font-core.woff2
+done
+```
+
+Take a character added here out of the `unicode-range` of the matching `Latin` face in `portfolio.css`.
 
 ## Privacy
 
